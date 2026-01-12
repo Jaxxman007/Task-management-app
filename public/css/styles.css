@@ -1,0 +1,43 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --primary: #3b82f6;
+  --danger: #ef4444;
+  --success: #10b981;
+  --border: #1f2937;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial;
+  background: var(--bg); color: var(--text);
+}
+.nav {
+  display: flex; gap: 1rem; padding: 1rem; border-bottom: 1px solid var(--border); background: var(--panel);
+}
+.container { padding: 1rem 2rem; }
+.hero { max-width: 720px; margin: 3rem auto; text-align: center; }
+.btn { background: var(--primary); color: white; border: none; padding: .6rem 1rem; border-radius: 6px; cursor: pointer; }
+.btn-link { background: transparent; color: var(--text); cursor: pointer; }
+.btn-small { padding: .3rem .6rem; font-size: .85rem; }
+.danger { background: var(--danger); }
+.flash { margin: 1rem; padding: .6rem 1rem; border-radius: 6px; }
+.flash.success { background: rgba(16,185,129,.15); border: 1px solid var(--success); }
+.flash.error { background: rgba(239,68,68,.15); border: 1px solid var(--danger); }
+.auth, .form { max-width: 520px; margin: 2rem auto; background: var(--panel); padding: 1rem; border-radius: 8px; }
+label { display: block; margin-top: .8rem; color: var(--muted); }
+input, textarea, select {
+  width: 100%; margin-top: .3rem; padding: .6rem; border-radius: 6px; border: 1px solid var(--border);
+  background: #0b1220; color: var(--text);
+}
+.dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.kanban { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.column { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: .8rem; min-height: 300px; }
+.card { background: #0b1220; border: 1px solid var(--border); border-radius: 8px; padding: .8rem; margin-bottom: .8rem; }
+.card h4 { margin: 0 0 .4rem 0; }
+.meta { color: var(--muted); font-size: .85rem; }
+.actions { display: flex; gap: .4rem; margin-top: .6rem; }
+.assign { display: flex; gap: .4rem; margin-top: .6rem; }
+.empty { color: var(--muted); font-style: italic; }

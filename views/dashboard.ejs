@@ -1,0 +1,87 @@
+
+<header class="dashboard-header">
+  <h2>Dashboard</h2>
+  <a class="btn" href="/tasks/create">+ New Task</a>
+</header>
+
+<div class="kanban">
+  <div class="column">
+    <h3>Todo</h3>
+    <% if (!columns.todo.length) { %><p class="empty">No tasks</p><% } %>
+    <% columns.todo.forEach(t => { %>
+      <div class="card">
+        <h4><%= t.title %></h4>
+        <p><%= t.description %></p>
+        <p class="meta">Assigned: <%= t.assignedTo ? t.assignedTo.name : 'Unassigned' %></p>
+        <div class="actions">
+          <form method="POST" action="/tasks/<%= t._id %>/status?_method=PATCH">
+            <input type="hidden" name="status" value="in-progress" />
+            <button class="btn btn-small">Start</button>
+          </form>
+          <a class="btn btn-small" href="/tasks/edit/<%= t._id %>">Edit</a>
+          <form method="POST" action="/tasks/<%= t._id %>?_method=DELETE">
+            <button class="btn btn-small danger">Delete</button>
+          </form>
+        </div>
+        <form method="POST" action="/tasks/<%= t._id %>/assign?_method=PATCH" class="assign">
+          <select name="userId">
+            <option value="">Unassigned</option>
+            <% users.forEach(u => { %>
+              <option value="<%= u._id %>" <%= t.assignedTo && t.assignedTo._id.toString() === u._id.toString() ? 'selected' : '' %>><%= u.name %></option>
+            <% }) %>
+          </select>
+          <button class="btn btn-small">Assign</button>
+        </form>
+      </div>
+    <% }) %>
+  </div>
+
+  <div class="column">
+    <h3>In Progress</h3>
+    <% if (!columns.inProgress.length) { %><p class="empty">No tasks</p><% } %>
+    <% columns.inProgress.forEach(t => { %>
+      <div class="card">
+        <h4><%= t.title %></h4>
+        <p><%= t.description %></p>
+        <p class="meta">Assigned: <%= t.assignedTo ? t.assignedTo.name : 'Unassigned' %></p>
+        <div class="actions">
+          <form method="POST" action="/tasks/<%= t._id %>/status?_method=PATCH">
+            <input type="hidden" name="status" value="done" />
+            <button class="btn btn-small">Complete</button>
+          </form>
+          <a class="btn btn-small" href="/tasks/edit/<%= t._id %>">Edit</a>
+          <form method="POST" action="/tasks/<%= t._id %>?_method=DELETE">
+            <button class="btn btn-small danger">Delete</button>
+          </form>
+        </div>
+        <form method="POST" action="/tasks/<%= t._id %>/assign?_method=PATCH" class="assign">
+          <select name="userId">
+            <option value="">Unassigned</option>
+            <% users.forEach(u => { %>
+              <option value="<%= u._id %>" <%= t.assignedTo && t.assignedTo._id.toString() === u._id.toString() ? 'selected' : '' %>><%= u.name %></option>
+            <% }) %>
+          </select>
+          <button class="btn btn-small">Assign</button>
+        </form>
+      </div>
+    <% }) %>
+  </div>
+
+  <div class="column">
+    <h3>Done</h3>
+    <% if (!columns.done.length) { %><p class="empty">No tasks</p><% } %>
+    <% columns.done.forEach(t => { %>
+      <div class="card">
+        <h4><%= t.title %></h4>
+        <p><%= t.description %></p>
+        <p class="meta">Assigned: <%= t.assignedTo ? t.assignedTo.name : 'Unassigned' %></p>
+        <div class="actions">
+          <a class="btn btn-small" href="/tasks/edit/<%= t._id %>">Edit</a>
+          <form method="POST" action="/tasks/<%= t._id %>?_method=DELETE">
+            <button class="btn btn-small danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>

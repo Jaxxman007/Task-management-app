@@ -1,0 +1,17 @@
+<%- include('../layout', { title }) %>
+<section class="form">
+  <h2>Edit Task</h2>
+  <form method="POST" action="/tasks/<%= task._id %>/status?_method=PATCH">
+    <label>Title</label>
+    <input type="text" value="<%= task.title %>" disabled />
+    <label>Description</label>
+    <textarea disabled><%= task.description %></textarea>
+    <label>Status</label>
+    <select name="status">
+      <option value="todo" <%= task.status === 'todo' ? 'selected' : '' %>>Todo</option>
+      <option value="in-progress" <%= task.status === 'in-progress' ? 'selected' : '' %>>In Progress</option>
+      <option value="done" <%= task.status === 'done' ? 'selected' : '' %>>Done</option>
+    </select>
+    <button class="btn" type="submit">Update Status</button>
+  </form>
+</section>

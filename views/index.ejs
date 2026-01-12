@@ -1,0 +1,10 @@
+
+<section class="hero">
+  <h1>Organize work like Trello—simple and fast</h1>
+  <p>Manage tasks, assign teammates, and track progress.</p>
+  <% if (!currentUser) { %>
+    <a class="btn" href="/auth/register">Get Started</a>
+  <% } else { %>
+    <a class="btn" href="/tasks/dashboard">Go to Dashboard</a>
+  <% } %>
+</section>
